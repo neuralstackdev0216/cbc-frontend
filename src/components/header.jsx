@@ -24,6 +24,7 @@ import {
 } from "react-icons/fi";
 
 import { getCartCount } from "../utils/cart";
+import axios from "axios";
 
 const links = [
     { name: "Home", path: "/", icon: FiHome },
@@ -36,11 +37,47 @@ export default function Header() {
     const [sideDrawerOpen, setSideDrawerOpen] = useState(false);
     const [accountOpen, setAccountOpen] = useState(false);
     const [cartCount, setCartCount] = useState(getCartCount);
-
+    const [user, setUser] = useState(null);
     const accountRef = useRef(null);
     const location = useLocation();
 
     const token = localStorage.getItem("token");
+
+    useEffect(() => {
+
+        setUser(null);
+
+        if (!token) return;
+
+        function loadUser() {
+
+            axios.get(
+                import.meta.env.VITE_BACKEND_URL + "/api/users",
+                {
+                    headers: {
+                        Authorization: "Bearer " + token
+                    }
+                }
+            ).then((response) => {
+
+                setUser(response.data);
+
+            }).catch((error) => {
+
+                console.error("Failed to load user details", error);
+
+            });
+        }
+
+        loadUser();
+
+        window.addEventListener("profileUpdated", loadUser);
+
+        return () => {
+            window.removeEventListener("profileUpdated", loadUser);
+        };
+
+    }, [token, location.pathname]);
 
     // Update cart count
     useEffect(() => {
@@ -329,18 +366,22 @@ export default function Header() {
 
                         {accountOpen && (
 
-                            <div className="absolute right-0 top-full mt-4 w-60 bg-[#1c2739] border border-slate-700 rounded-2xl shadow-2xl overflow-hidden">
+                            <div className="absolute right-0 top-full mt-4 w-72 bg-[#1c2739] border border-slate-700 rounded-2xl shadow-2xl overflow-hidden">
 
                                 <div className="px-5 py-4 bg-[#0d1428] border-b border-slate-700">
 
-                                    <h3 className="font-semibold text-white">
-                                        My Account
+                                    <h3 className="font-semibold text-white break-words">
+                                        {user
+                                            ? `${user.firstName} ${user.lastName}`
+                                            : "My Account"}
                                     </h3>
 
-                                    <p className="text-xs text-slate-400 mt-1">
-                                        {token
-                                            ? "Manage your account"
-                                            : "Welcome to NovaMobiles"}
+                                    <p className="text-xs text-slate-400 mt-1 break-all">
+                                        {user
+                                            ? user.email
+                                            : token
+                                                ? "Manage your account"
+                                                : "Welcome to NovaMobiles"}
                                     </p>
 
                                 </div>
@@ -350,6 +391,14 @@ export default function Header() {
                                     {token ? (
 
                                         <>
+                                            <Link
+                                                to="/my-profile"
+                                                onClick={() => setAccountOpen(false)}
+                                                className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-700/60 hover:text-sky-400 transition-colors"
+                                            >
+                                                <FiUser className="text-lg" />
+                                                My Profile
+                                            </Link>
 
                                             <Link
                                                 to="/my-orders"
@@ -476,6 +525,19 @@ export default function Header() {
                             <p className="px-4 mb-2 text-xs font-semibold tracking-widest text-slate-400">
                                 MY ACCOUNT
                             </p>
+                            {user && (
+                                <div className="px-4 py-3 bg-[#0d1428] rounded-xl">
+
+                                    <h3 className="font-semibold text-white break-words">
+                                        {user.firstName} {user.lastName}
+                                    </h3>
+
+                                    <p className="text-xs text-slate-400 mt-1 break-all">
+                                        {user.email}
+                                    </p>
+
+                                </div>
+                            )}
 
                             {token ? (
 
