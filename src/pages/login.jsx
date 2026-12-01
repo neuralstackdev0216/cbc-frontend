@@ -3,6 +3,7 @@ import axios from "axios";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router-dom";
+import { GoogleLogin } from "@react-oauth/google";
 
 import {
     FiMail,
@@ -77,6 +78,51 @@ export default function LoginPage() {
 
     }
 
+    async function handleGoogleLogin(credentialResponse) {
+
+        if (loading) return;
+
+        if (!credentialResponse.credential) {
+            toast.error("Google credential is missing");
+            return;
+        }
+
+        setLoading(true);
+
+        try {
+
+            const response = await axios.post(
+                import.meta.env.VITE_BACKEND_URL +
+                "/api/users/google",
+                {
+                    credential: credentialResponse.credential
+                }
+            );
+
+            localStorage.setItem(
+                "token",
+                response.data.token
+            );
+
+            toast.success("Google login successful");
+
+            navigate("/", { replace: true });
+
+        } catch (error) {
+
+            toast.error(
+                error.response?.data?.message ||
+                "Google login failed"
+            );
+
+        } finally {
+
+            setLoading(false);
+
+        }
+
+    }
+
     return (
 
         <AuthLayout
@@ -133,6 +179,44 @@ export default function LoginPage() {
                 </AuthButton>
 
             </form>
+
+            <div className="flex items-center gap-4 my-6">
+
+                <div className="flex-1 h-px bg-slate-700" />
+
+                <span className="text-sm text-slate-400">
+                    OR
+                </span>
+
+                <div className="flex-1 h-px bg-slate-700" />
+
+            </div>
+
+            <div className="flex justify-center">
+
+                {loading ? (
+
+                    <p className="text-sm text-slate-400">
+                        Please wait...
+                    </p>
+
+                ) : (
+
+                    <GoogleLogin
+                        onSuccess={handleGoogleLogin}
+                        onError={() =>
+                            toast.error("Google login failed")
+                        }
+                        theme="filled_black"
+                        size="large"
+                        shape="rectangular"
+                        text="continue_with"
+                        width="280"
+                    />
+
+                )}
+
+            </div>
 
             <p className="mt-6 text-center text-sm text-slate-400">
 

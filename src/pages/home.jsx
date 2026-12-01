@@ -3,7 +3,7 @@ import ProductPage from "./client/productPage.jsx";
 import ProductOverview from "./client/productOverview.jsx";
 import { Route, Routes } from "react-router-dom"; 
 import CartPage from "./client/cart.jsx";
-import CheckoutPage from "./client/checkout.jsx";
+import CheckoutPage from "./client/checkOut.jsx";
 import SearchProductPage from "./client/searchProducts.jsx";
 import HomeContent from "./client/homeContent.jsx";
 import AboutPage from "./client/aboutPage.jsx";
