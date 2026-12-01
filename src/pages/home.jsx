@@ -9,6 +9,7 @@ import HomeContent from "./client/homeContent.jsx";
 import AboutPage from "./client/aboutPage.jsx";
 import ContactPage from "./client/contactPage.jsx";
 import MyOrdersPage from "./client/myOrders.jsx";
+import MyProfilePage from "./client/myProfile.jsx";
 
 export default function HomePage() {
   return (
@@ -26,6 +27,7 @@ export default function HomePage() {
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/overview/:id" element={<ProductOverview />} />
           <Route path="/my-orders" element={<MyOrdersPage />} />
+          <Route path="/my-profile" element={<MyProfilePage />} />
           <Route path="/*" element={<h1>404 not found</h1>} />
         </Routes>
       </main>
