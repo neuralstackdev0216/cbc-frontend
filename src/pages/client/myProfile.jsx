@@ -14,6 +14,9 @@ export default function MyProfilePage() {
     const [lastName, setLastName] = useState("");
     const [email, setEmail] = useState("");
 
+    const [isGoogleAccount, setIsGoogleAccount] = useState(false);
+    const [hasPassword, setHasPassword] = useState(true);
+
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
     const [loadError, setLoadError] = useState(false);
@@ -37,6 +40,14 @@ export default function MyProfilePage() {
             setFirstName(response.data.firstName);
             setLastName(response.data.lastName);
             setEmail(response.data.email);
+
+            setIsGoogleAccount(
+                response.data.isGoogleAccount === true
+            );
+
+            setHasPassword(
+                response.data.hasPassword !== false
+            );
 
         }).catch(() => {
 
@@ -199,7 +210,12 @@ export default function MyProfilePage() {
                 </form>
 
             </div>
-            <ChangePassword />
+
+            <ChangePassword
+                isGoogleAccount={isGoogleAccount}
+                hasPassword={hasPassword}
+            />
+
         </div>
     );
 }
