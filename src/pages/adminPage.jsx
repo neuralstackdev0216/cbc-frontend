@@ -16,7 +16,8 @@ import {
     FiShoppingBag,
     FiUsers,
     FiLogOut,
-    FiUser
+    FiUser,
+    FiStar
 } from "react-icons/fi";
 
 import AddProductPage from "./admin/addProductPage";
@@ -26,6 +27,7 @@ import AdminOrdersPage from "./admin/adminOrdersPage";
 import AdminUserPage from "./admin/adminUserPage";
 import AdminProfilePage from "./admin/adminProfilePage";
 import Loading from "../components/loading";
+import AdminReviewsPage from "./admin/adminReviewsPage";
 
 export default function AdminPage() {
 
@@ -186,6 +188,11 @@ export default function AdminPage() {
             name: "Users",
             path: "/admin/users",
             icon: FiUsers
+        },
+        {
+            name: "Reviews",
+            path: "/admin/reviews",
+            icon: FiStar
         },
         {
             name: "My Profile",
@@ -403,6 +410,14 @@ export default function AdminPage() {
                     <Route
                         path="users"
                         element={<AdminUserPage />}
+                    />
+                    <Route
+                        path="reviews"
+                        element={
+                            <AdminReviewsPage
+                                onSessionExpired={handleSessionExpired}
+                            />
+                        }
                     />
 
                     <Route

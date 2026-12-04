@@ -5,6 +5,7 @@ import { toast } from "react-hot-toast";
 import ImageSlider from "../../components/imageSlider";
 import Loading from "../../components/loading";
 import  { GetCart,addToCart } from "../../utils/cart";
+import ProductReviews from "../../components/productReviews.jsx";
 
 export default function ProductOverview(){
     const params=useParams()
@@ -107,6 +108,14 @@ export default function ProductOverview(){
                     </div>
                 </div>
             </div>
+        }
+        {
+            status === "success" && (
+                <ProductReviews
+                    key={product.productId}
+                    productId={product.productId}
+                />
+            )
         }
         {
             status=="loading" &&<Loading />
