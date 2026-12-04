@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useRef } from "react";
 import { toast } from "react-hot-toast";
 import axios from "axios";
@@ -203,6 +202,99 @@ export default function AdminOrdersPage() {
     setRetryCount((previous) => previous + 1);
   }
 
+
+// Confirm customer payment
+async function confirmPayment() {
+
+  if (!activeOrder || updatingRef.current) return;
+
+  if (activeOrder.status !== "Delivered") {
+    toast.error("Order must be delivered first");
+    return;
+  }
+
+  if (activeOrder.paymentStatus === "Paid") return;
+
+  if (!window.confirm(
+    "Confirm that the full payment has been received?"
+  )) {
+    return;
+  }
+
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    toast.error("Please login again");
+    return;
+  }
+
+  updatingRef.current = true;
+  setIsUpdatingStatus(true);
+
+  const mongoId = activeOrder._id;
+
+  try {
+
+    const response = await axios.put(
+
+      import.meta.env.VITE_BACKEND_URL +
+        "/api/orders/" +
+        encodeURIComponent(activeOrder.orderId) +
+        "/payment",
+
+      {},
+
+      {
+        headers: {
+          Authorization: "Bearer " + token
+        }
+      }
+
+    );
+
+    const updatedOrder = response.data.order;
+
+    // Update the modal
+    setActiveOrder(updatedOrder);
+
+    // Update the orders table
+    setOrders(previousOrders =>
+      previousOrders.map(order =>
+        order._id === mongoId
+          ? updatedOrder
+          : order
+      )
+    );
+
+    if (response.data.invoiceEmailSent === false) {
+
+      toast.error(
+        "Payment confirmed, but invoice email failed"
+      );
+
+    } else {
+
+      toast.success(response.data.message);
+
+    }
+
+  } catch (error) {
+
+    toast.error(
+      error.response?.data?.message ||
+      "Failed to confirm payment"
+    );
+
+  } finally {
+
+    updatingRef.current = false;
+    setIsUpdatingStatus(false);
+
+  }
+
+}
+
+
   // Sort newest orders first
   const sortedOrders = [...orders].sort(
     (a, b) => new Date(b.date) - new Date(a.date)
@@ -260,7 +352,7 @@ export default function AdminOrdersPage() {
         </div>
       ) : (
         <div className="bg-white rounded-lg overflow-x-auto shadow-md">
-          <table className="w-full min-w-[900px]">
+          <table className="w-full min-w-[1050px]">
             <thead className="bg-gray-100">
               <tr className="text-slate-900">
                 <th className="p-3 text-left">Order ID</th>
@@ -270,6 +362,7 @@ export default function AdminOrdersPage() {
                 <th className="p-3 text-left">Total</th>
                 <th className="p-3 text-left">Date</th>
                 <th className="p-3 text-left">Status</th>
+                <th className="p-3 text-left">Payment</th>
               </tr>
             </thead>
 
@@ -318,6 +411,18 @@ export default function AdminOrdersPage() {
                       }
                     >
                       {order.status || "Pending"}
+                    </span>
+                  </td>
+                  <td className="p-3">
+                    <span
+                      className={
+                        "inline-block px-3 py-1 rounded-full text-sm font-semibold " +
+                        (order.paymentStatus === "Paid"
+                          ? "bg-green-100 text-green-800"
+                          : "bg-yellow-100 text-yellow-800")
+                      }
+                    >
+                      {order.paymentStatus || "Unpaid"}
                     </span>
                   </td>
                 </tr>
@@ -389,6 +494,70 @@ export default function AdminOrdersPage() {
                   "Not specified"}
               </p>
 
+
+              {/* Payment Information */}
+              <div className="border border-gray-200 rounded-lg p-4 space-y-3">
+
+                <div className="flex items-center justify-between">
+
+                  <strong>Payment Status:</strong>
+
+                  <span
+                    className={
+                      "px-3 py-1 rounded-full text-sm font-semibold " +
+                      (activeOrder.paymentStatus === "Paid"
+                        ? "bg-green-100 text-green-800"
+                        : "bg-yellow-100 text-yellow-800")
+                    }
+                  >
+                    {activeOrder.paymentStatus || "Unpaid"}
+                  </span>
+
+                </div>
+
+                {activeOrder.paymentStatus === "Paid" ? (
+
+                  <p className="text-green-700 text-sm">
+                    Payment confirmed
+                    {activeOrder.paidAt &&
+                      " on " +
+                      new Date(activeOrder.paidAt).toLocaleString()}
+                  </p>
+
+                ) : (
+
+                  <>
+
+                    <button
+                      type="button"
+                      onClick={confirmPayment}
+                      disabled={
+                        isUpdatingStatus ||
+                        activeOrder.status !== "Delivered" ||
+                        activeOrder.paymentMethod !== "Cash on Delivery"
+                      }
+                      className="w-full px-4 py-3 bg-green-600 text-white rounded-lg font-semibold hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {isUpdatingStatus
+                        ? "Updating..."
+                        : "Mark as Paid & Send Invoice"}
+                    </button>
+
+                    {activeOrder.status !== "Delivered" && (
+
+                      <p className="text-xs text-gray-500">
+                        Payment can be confirmed after delivery.
+                      </p>
+
+                    )}
+
+                  </>
+
+                )}
+
+              </div>
+
+
               {/* Status Update */}
               <div className="flex flex-wrap items-center gap-2">
                 <strong>Status:</strong>
@@ -398,7 +567,11 @@ export default function AdminOrdersPage() {
                   onChange={(event) =>
                     updateOrderStatus(event.target.value)
                   }
-                  disabled={isUpdatingStatus}
+                  disabled={
+                    isUpdatingStatus ||
+                    activeOrder.paymentStatus === "Paid" ||
+                    activeOrder.status === "Cancelled"
+                  }
                   aria-busy={isUpdatingStatus}
                   className="border border-gray-300 rounded-lg px-3 py-2 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
