@@ -161,24 +161,24 @@ export default function AddProductPage() {
     "block text-sm font-semibold text-slate-700 mb-2";
 
   return (
-    <div className="w-full h-full overflow-y-auto bg-primary p-4 md:p-6">
+    <div className="w-full h-full overflow-y-auto bg-slate-100 p-4 md:p-6">
       <div className="max-w-5xl mx-auto">
         {/* Page Header */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div>
-            <h1 className="text-3xl font-bold text-white flex items-center gap-3">
+            <h1 className="text-3xl font-bold text-slate-900 flex items-center gap-3">
               <FaBoxOpen className="text-sky-400" />
               Add Product
             </h1>
 
-            <p className="text-slate-400 mt-2">
+            <p className="text-slate-600 mt-2">
               Add a new product to your store inventory
             </p>
           </div>
 
           <Link
             to="/admin/products"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white transition"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-700 transition"
           >
             <FaArrowLeft />
             Back to Products
@@ -192,7 +192,7 @@ export default function AddProductPage() {
         >
           {/* Basic Information */}
           <div className="mb-8">
-            <h2 className="text-xl font-bold text-slate-900 mb-5 border-b border-slate-200 pb-3">
+            <h2 className="text-xl font-bold text-sky-800 mb-5 border-b border-sky-200 pb-3">
               Basic Information
             </h2>
 
@@ -287,7 +287,7 @@ export default function AddProductPage() {
 
           {/* Classification */}
           <div className="mb-8">
-            <h2 className="text-xl font-bold text-slate-900 mb-5 border-b border-slate-200 pb-3">
+            <h2 className="text-xl font-bold text-sky-800 mb-5 border-b border-sky-200 pb-3">
               Product Classification
             </h2>
 
@@ -361,7 +361,7 @@ export default function AddProductPage() {
 
           {/* Product Specifications */}
           <div className="mb-8">
-            <h2 className="text-xl font-bold text-slate-900 mb-5 border-b border-slate-200 pb-3">
+            <h2 className="text-xl font-bold text-sky-800 mb-5 border-b border-sky-200 pb-3">
               Product Specifications
             </h2>
 
@@ -395,7 +395,7 @@ export default function AddProductPage() {
 
           {/* Images */}
           <div className="mb-8">
-            <h2 className="text-xl font-bold text-slate-900 mb-5 border-b border-slate-200 pb-3">
+            <h2 className="text-xl font-bold text-sky-800 mb-5 border-b border-sky-200 pb-3">
               Product Images
             </h2>
 
@@ -438,7 +438,7 @@ export default function AddProductPage() {
 
           {/* Pricing and Inventory */}
           <div className="mb-8">
-            <h2 className="text-xl font-bold text-slate-900 mb-5 border-b border-slate-200 pb-3">
+            <h2 className="text-xl font-bold text-sky-800 mb-5 border-b border-sky-200 pb-3">
               Pricing & Inventory
             </h2>
 

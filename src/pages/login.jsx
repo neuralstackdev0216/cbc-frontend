@@ -23,6 +23,9 @@ export default function LoginPage() {
 
     const navigate = useNavigate();
 
+
+    // Email and password login
+
     async function handleLogin(event) {
 
         event.preventDefault();
@@ -39,7 +42,8 @@ export default function LoginPage() {
         try {
 
             const response = await axios.post(
-                import.meta.env.VITE_BACKEND_URL + "/api/users/login",
+                import.meta.env.VITE_BACKEND_URL +
+                "/api/users/login",
                 {
                     email: email.trim(),
                     password: password
@@ -77,6 +81,9 @@ export default function LoginPage() {
         }
 
     }
+
+
+    // Google login
 
     async function handleGoogleLogin(credentialResponse) {
 
@@ -123,6 +130,7 @@ export default function LoginPage() {
 
     }
 
+
     return (
 
         <AuthLayout
@@ -130,6 +138,8 @@ export default function LoginPage() {
             subtitle="Sign in to your NovaMobiles account"
             icon={FiUser}
         >
+
+            {/* Email and Password Login Form */}
 
             <form
                 onSubmit={handleLogin}
@@ -160,76 +170,103 @@ export default function LoginPage() {
                     disabled={loading}
                 />
 
+
+                {/* Forgot Password */}
+
                 <div className="flex justify-end -mt-2">
 
                     <Link
                         to="/forget"
                         className="text-sm text-sky-400 hover:text-sky-300 transition-colors"
                     >
+
                         Forgot password?
+
                     </Link>
 
                 </div>
+
+
+                {/* Sign In Button */}
 
                 <AuthButton
                     loading={loading}
                     loadingText="Signing in..."
                 >
+
                     Sign In
+
                 </AuthButton>
 
             </form>
 
-            <div className="flex items-center gap-4 my-6">
 
-                <div className="flex-1 h-px bg-slate-700" />
+            {/* Login Separator */}
 
-                <span className="text-sm text-slate-400">
+            <div className="flex items-center gap-4 my-5">
+
+                <div className="flex-1 h-px bg-slate-600" />
+
+                <span className="text-xs font-medium text-slate-400">
+
                     OR
+
                 </span>
 
-                <div className="flex-1 h-px bg-slate-700" />
+                <div className="flex-1 h-px bg-slate-600" />
 
             </div>
 
-            <div className="flex justify-center">
 
-                {loading ? (
+            {/* Google Login */}
 
-                    <p className="text-sm text-slate-400">
-                        Please wait...
-                    </p>
+            <div
+                className={`w-full flex justify-center items-center ${
+                    loading
+                        ? "opacity-50 pointer-events-none"
+                        : ""
+                }`}
+                inert={loading}
+            >
 
-                ) : (
-
-                    <GoogleLogin
-                        onSuccess={handleGoogleLogin}
-                        onError={() =>
-                            toast.error("Google login failed")
-                        }
-                        theme="filled_black"
-                        size="large"
-                        shape="rectangular"
-                        text="continue_with"
-                        width="280"
-                    />
-
-                )}
+                <GoogleLogin
+                    onSuccess={handleGoogleLogin}
+                    onError={() =>
+                        toast.error("Google login failed")
+                    }
+                    theme="filled_black"
+                    size="large"
+                    shape="rectangular"
+                    text="continue_with"
+                    logo_alignment="left"
+                    width="340"
+                    type="standard"
+                    useOneTap={false}
+                />
 
             </div>
 
-            <p className="mt-6 text-center text-sm text-slate-400">
 
-                Don't have an account?
+            {/* Registration Link */}
 
-                <Link
-                    to="/signup"
-                    className="ml-2 font-semibold text-sky-400 hover:text-sky-300"
-                >
-                    Create Account
-                </Link>
+            <div className="mt-5">
 
-            </p>
+                <p className="text-center text-sm text-slate-400">
+
+                    Don't have an account?
+
+                    <Link
+                        to="/signup"
+                        className="ml-2 font-semibold text-sky-400 hover:text-sky-300 transition-colors"
+                    >
+
+                        Create Account
+
+                    </Link>
+
+                </p>
+
+            </div>
 
         </AuthLayout>
 

@@ -1,11 +1,6 @@
 
 import { useEffect, useRef, useState } from "react";
-
-import {
-    Link,
-    NavLink,
-    useLocation
-} from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 import {
     FiMapPin,
@@ -29,6 +24,7 @@ import axios from "axios";
 const links = [
     { name: "Home", path: "/", icon: FiHome },
     { name: "Products", path: "/products", icon: FiGrid },
+    { name: "My Orders", path: "/my-orders", icon: FiPackage },
     { name: "About", path: "/#connect-with-us", icon: FiInfo }
 ];
 
@@ -38,11 +34,14 @@ export default function Header() {
     const [accountOpen, setAccountOpen] = useState(false);
     const [cartCount, setCartCount] = useState(getCartCount);
     const [user, setUser] = useState(null);
+
     const accountRef = useRef(null);
     const location = useLocation();
 
     const token = localStorage.getItem("token");
 
+
+    // Load authenticated user details
     useEffect(() => {
 
         setUser(null);
@@ -67,6 +66,7 @@ export default function Header() {
                 console.error("Failed to load user details", error);
 
             });
+
         }
 
         loadUser();
@@ -78,6 +78,7 @@ export default function Header() {
         };
 
     }, [token, location.pathname]);
+
 
     // Update cart count
     useEffect(() => {
@@ -105,6 +106,7 @@ export default function Header() {
 
     }, []);
 
+
     // Close menus when navigating
     useEffect(() => {
 
@@ -113,6 +115,7 @@ export default function Header() {
         setCartCount(getCartCount());
 
     }, [location.pathname, location.search, location.hash]);
+
 
     // Close account dropdown when clicking outside
     useEffect(() => {
@@ -165,6 +168,8 @@ export default function Header() {
 
     }, []);
 
+
+    // Logout
     function handleLogout() {
 
         localStorage.removeItem("token");
@@ -177,7 +182,14 @@ export default function Header() {
 
     }
 
+
+    // Render desktop and mobile navigation links
     function renderNavigationLink(link, mobile = false) {
+
+        // Only show My Orders to signed-in users
+        if (link.path === "/my-orders" && !token) {
+            return null;
+        }
 
         const Icon = link.icon;
 
@@ -199,6 +211,7 @@ export default function Header() {
                 className={`
                     relative flex items-center gap-3
                     font-medium transition-colors duration-200
+                    whitespace-nowrap
                     ${mobile ? "px-4 py-3 rounded-xl" : "py-2"}
                     ${
                         isActive
@@ -229,6 +242,8 @@ export default function Header() {
 
     }
 
+
+    // Render shopping cart button
     function renderCartButton(mobile = false) {
 
         return (
@@ -273,11 +288,14 @@ export default function Header() {
 
     }
 
+
     return (
 
         <header className="w-full bg-[#1c2739] text-white shadow-lg relative z-40">
 
+
             {/* Top Information Bar */}
+
             <div className="w-full bg-[#0b1120] border-b border-slate-800">
 
                 <div className="max-w-7xl mx-auto px-4 md:px-6 py-2 flex justify-end items-center gap-5 md:gap-7">
@@ -286,33 +304,45 @@ export default function Header() {
                         to="/#store-location"
                         className="flex items-center gap-2 text-xs md:text-sm text-slate-300 hover:text-sky-400 transition-colors"
                     >
+
                         <FiMapPin className="text-sky-400" />
+
                         Store Location
+
                     </Link>
 
                     <Link
                         to="/#customer-support"
                         className="flex items-center gap-2 text-xs md:text-sm text-slate-300 hover:text-sky-400 transition-colors"
                     >
+
                         <FiHeadphones className="text-sky-400" />
+
                         Support
+
                     </Link>
 
                 </div>
 
             </div>
 
+
             {/* Main Header */}
+
             <div className="max-w-7xl mx-auto h-20 md:h-24 px-4 md:px-6 flex items-center justify-between gap-4">
 
+
                 {/* Logo */}
+
                 <Link
                     to="/"
                     className="flex items-center gap-2 shrink-0"
                 >
 
                     <span className="text-sky-400 text-3xl md:text-4xl">
+
                         ◈
+
                     </span>
 
                     <span className="text-xl md:text-2xl font-bold tracking-tight">
@@ -323,8 +353,10 @@ export default function Header() {
 
                 </Link>
 
+
                 {/* Desktop Navigation */}
-                <nav className="hidden lg:flex items-center gap-9">
+
+                <nav className="hidden lg:flex items-center gap-6 xl:gap-9">
 
                     {links.map((link) =>
                         renderNavigationLink(link)
@@ -332,10 +364,14 @@ export default function Header() {
 
                 </nav>
 
+
                 {/* Desktop Actions */}
+
                 <div className="hidden lg:flex items-center gap-5">
 
+
                     {/* Account Dropdown */}
+
                     <div
                         ref={accountRef}
                         className="relative"
@@ -364,51 +400,54 @@ export default function Header() {
 
                         </button>
 
+
                         {accountOpen && (
 
                             <div className="absolute right-0 top-full mt-4 w-72 bg-[#1c2739] border border-slate-700 rounded-2xl shadow-2xl overflow-hidden">
 
+
+                                {/* Customer Information */}
+
                                 <div className="px-5 py-4 bg-[#0d1428] border-b border-slate-700">
 
                                     <h3 className="font-semibold text-white break-words">
+
                                         {user
                                             ? `${user.firstName} ${user.lastName}`
                                             : "My Account"}
+
                                     </h3>
 
                                     <p className="text-xs text-slate-400 mt-1 break-all">
+
                                         {user
                                             ? user.email
                                             : token
                                                 ? "Manage your account"
                                                 : "Welcome to NovaMobiles"}
+
                                     </p>
 
                                 </div>
+
+
+                                {/* Account Actions */}
 
                                 <div className="p-2">
 
                                     {token ? (
 
                                         <>
+
                                             <Link
                                                 to="/my-profile"
                                                 onClick={() => setAccountOpen(false)}
                                                 className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-700/60 hover:text-sky-400 transition-colors"
                                             >
+
                                                 <FiUser className="text-lg" />
+
                                                 My Profile
-                                            </Link>
-
-                                            <Link
-                                                to="/my-orders"
-                                                onClick={() => setAccountOpen(false)}
-                                                className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-700/60 hover:text-sky-400 transition-colors"
-                                            >
-
-                                                <FiPackage className="text-lg" />
-
-                                                My Orders
 
                                             </Link>
 
@@ -452,11 +491,16 @@ export default function Header() {
 
                     </div>
 
+
+                    {/* Desktop Cart */}
+
                     {renderCartButton()}
 
                 </div>
 
+
                 {/* Mobile Actions */}
+
                 <div className="flex lg:hidden items-center gap-4">
 
                     {renderCartButton(true)}
@@ -476,7 +520,9 @@ export default function Header() {
 
             </div>
 
+
             {/* Mobile Drawer */}
+
             {sideDrawerOpen && (
 
                 <div
@@ -488,6 +534,9 @@ export default function Header() {
                         className="absolute right-0 top-0 h-full w-[320px] max-w-[90vw] bg-[#1c2739] shadow-2xl overflow-y-auto"
                         onClick={(event) => event.stopPropagation()}
                     >
+
+
+                        {/* Mobile Drawer Header */}
 
                         <div className="flex items-center justify-between px-5 py-6 border-b border-slate-700">
 
@@ -510,10 +559,15 @@ export default function Header() {
 
                         </div>
 
+
+                        {/* Mobile Navigation */}
+
                         <nav className="p-4 flex flex-col gap-2">
 
                             <p className="px-4 mb-2 text-xs font-semibold tracking-widest text-slate-400">
+
                                 NAVIGATION
+
                             </p>
 
                             {links.map((link) =>
@@ -522,21 +576,33 @@ export default function Header() {
 
                             <div className="border-t border-slate-700 my-4" />
 
+
+                            {/* Mobile Account Section */}
+
                             <p className="px-4 mb-2 text-xs font-semibold tracking-widest text-slate-400">
+
                                 MY ACCOUNT
+
                             </p>
+
                             {user && (
+
                                 <div className="px-4 py-3 bg-[#0d1428] rounded-xl">
 
                                     <h3 className="font-semibold text-white break-words">
+
                                         {user.firstName} {user.lastName}
+
                                     </h3>
 
                                     <p className="text-xs text-slate-400 mt-1 break-all">
+
                                         {user.email}
+
                                     </p>
 
                                 </div>
+
                             )}
 
                             {token ? (
@@ -544,14 +610,14 @@ export default function Header() {
                                 <>
 
                                     <Link
-                                        to="/my-orders"
+                                        to="/my-profile"
                                         onClick={() => setSideDrawerOpen(false)}
-                                        className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-700/60"
+                                        className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-700/60 hover:text-sky-400 transition-colors"
                                     >
 
-                                        <FiPackage />
+                                        <FiUser className="text-lg" />
 
-                                        My Orders
+                                        My Profile
 
                                     </Link>
 
@@ -586,6 +652,9 @@ export default function Header() {
                             )}
 
                             <div className="border-t border-slate-700 my-4" />
+
+
+                            {/* Additional Links */}
 
                             <Link
                                 to="/#store-location"

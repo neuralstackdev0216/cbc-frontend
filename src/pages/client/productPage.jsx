@@ -49,7 +49,7 @@ export default function ProductPage() {
 
         const params = {
             page: page,
-            limit: 2
+            limit: 4
         };
 
         if (category) params.category = category;

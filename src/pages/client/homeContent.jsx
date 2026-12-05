@@ -3,7 +3,6 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import HeroBanner from "../../components/HeroBanner";
-import Footer from "../../components/Footer";
 import ServiceBenefits from "../../components/ServiceBenefits";
 import CategoryProductSection from "../../components/CategoryProductSection";
 import ConnectWithUs from "../../components/ConnectWithUs";
@@ -124,9 +123,6 @@ export default function HomeContent() {
             </div>
 
             <ConnectWithUs/>
-
-            {/* Footer */}
-            <Footer />
 
         </div>
 

@@ -1,3 +1,4 @@
+
 import { useState, useEffect, useRef } from "react";
 import { toast } from "react-hot-toast";
 import axios from "axios";
@@ -202,98 +203,81 @@ export default function AdminOrdersPage() {
     setRetryCount((previous) => previous + 1);
   }
 
+  // Confirm customer payment
+  async function confirmPayment() {
+    if (!activeOrder || updatingRef.current) return;
 
-// Confirm customer payment
-async function confirmPayment() {
-
-  if (!activeOrder || updatingRef.current) return;
-
-  if (activeOrder.status !== "Delivered") {
-    toast.error("Order must be delivered first");
-    return;
-  }
-
-  if (activeOrder.paymentStatus === "Paid") return;
-
-  if (!window.confirm(
-    "Confirm that the full payment has been received?"
-  )) {
-    return;
-  }
-
-  const token = localStorage.getItem("token");
-
-  if (!token) {
-    toast.error("Please login again");
-    return;
-  }
-
-  updatingRef.current = true;
-  setIsUpdatingStatus(true);
-
-  const mongoId = activeOrder._id;
-
-  try {
-
-    const response = await axios.put(
-
-      import.meta.env.VITE_BACKEND_URL +
-        "/api/orders/" +
-        encodeURIComponent(activeOrder.orderId) +
-        "/payment",
-
-      {},
-
-      {
-        headers: {
-          Authorization: "Bearer " + token
-        }
-      }
-
-    );
-
-    const updatedOrder = response.data.order;
-
-    // Update the modal
-    setActiveOrder(updatedOrder);
-
-    // Update the orders table
-    setOrders(previousOrders =>
-      previousOrders.map(order =>
-        order._id === mongoId
-          ? updatedOrder
-          : order
-      )
-    );
-
-    if (response.data.invoiceEmailSent === false) {
-
-      toast.error(
-        "Payment confirmed, but invoice email failed"
-      );
-
-    } else {
-
-      toast.success(response.data.message);
-
+    if (activeOrder.status !== "Delivered") {
+      toast.error("Order must be delivered first");
+      return;
     }
 
-  } catch (error) {
+    if (activeOrder.paymentStatus === "Paid") return;
 
-    toast.error(
-      error.response?.data?.message ||
-      "Failed to confirm payment"
-    );
+    if (!window.confirm(
+      "Confirm that the full payment has been received?"
+    )) {
+      return;
+    }
 
-  } finally {
+    const token = localStorage.getItem("token");
 
-    updatingRef.current = false;
-    setIsUpdatingStatus(false);
+    if (!token) {
+      toast.error("Please login again");
+      return;
+    }
 
+    updatingRef.current = true;
+    setIsUpdatingStatus(true);
+
+    const mongoId = activeOrder._id;
+
+    try {
+      const response = await axios.put(
+        import.meta.env.VITE_BACKEND_URL +
+          "/api/orders/" +
+          encodeURIComponent(activeOrder.orderId) +
+          "/payment",
+        {},
+        {
+          headers: {
+            Authorization: "Bearer " + token
+          }
+        }
+      );
+
+      const updatedOrder = response.data.order;
+
+      // Update the modal
+      setActiveOrder(updatedOrder);
+
+      // Update the orders table
+      setOrders(previousOrders =>
+        previousOrders.map(order =>
+          order._id === mongoId
+            ? updatedOrder
+            : order
+        )
+      );
+
+      if (response.data.invoiceEmailSent === false) {
+        toast.error(
+          "Payment confirmed, but invoice email failed"
+        );
+      } else {
+        toast.success(response.data.message);
+      }
+
+    } catch (error) {
+      toast.error(
+        error.response?.data?.message ||
+        "Failed to confirm payment"
+      );
+    } finally {
+      updatingRef.current = false;
+      setIsUpdatingStatus(false);
+    }
   }
-
-}
-
 
   // Sort newest orders first
   const sortedOrders = [...orders].sort(
@@ -303,7 +287,7 @@ async function confirmPayment() {
   // Loading state
   if (isLoading) {
     return (
-      <div className="w-full h-full flex justify-center items-center">
+      <div className="w-full h-full flex justify-center items-center bg-slate-100">
         <Loading />
       </div>
     );
@@ -312,12 +296,12 @@ async function confirmPayment() {
   // Error state
   if (error) {
     return (
-      <div className="w-full min-h-full bg-primary p-6 flex flex-col items-center justify-center gap-4">
-        <h2 className="text-xl font-bold text-red-400">
+      <div className="w-full min-h-full bg-slate-100 p-6 flex flex-col items-center justify-center gap-4">
+        <h2 className="text-xl font-bold text-red-600">
           Unable to Load Orders
         </h2>
 
-        <p className="text-gray-300 text-center">
+        <p className="text-slate-600 text-center">
           {error}
         </p>
 
@@ -333,13 +317,13 @@ async function confirmPayment() {
   }
 
   return (
-    <div className="w-full min-h-full overflow-y-auto p-4 md:p-6 bg-primary">
+    <div className="w-full min-h-full overflow-y-auto p-4 md:p-6 bg-slate-100">
       {/* Page Header */}
-      <h1 className="text-2xl font-bold text-white mb-2">
+      <h1 className="text-2xl font-bold text-slate-900 mb-2">
         Orders
       </h1>
 
-      <p className="text-gray-400 mb-6">
+      <p className="text-slate-600 mb-6">
         Manage customer orders
       </p>
 
@@ -353,8 +337,8 @@ async function confirmPayment() {
       ) : (
         <div className="bg-white rounded-lg overflow-x-auto shadow-md">
           <table className="w-full min-w-[1050px]">
-            <thead className="bg-gray-100">
-              <tr className="text-slate-900">
+            <thead className="bg-sky-100">
+              <tr className="text-sky-900">
                 <th className="p-3 text-left">Order ID</th>
                 <th className="p-3 text-left">Customer</th>
                 <th className="p-3 text-left">Email</th>
@@ -371,7 +355,7 @@ async function confirmPayment() {
                 <tr
                   key={order._id}
                   onClick={() => openOrder(order)}
-                  className="border-t border-gray-200 hover:bg-gray-50 cursor-pointer text-slate-800"
+                  className="border-t border-slate-200 hover:bg-sky-50 cursor-pointer text-slate-800"
                 >
                   <td className="p-3 text-accent font-semibold">
                     {order.orderId}
@@ -413,6 +397,7 @@ async function confirmPayment() {
                       {order.status || "Pending"}
                     </span>
                   </td>
+
                   <td className="p-3">
                     <span
                       className={
@@ -446,7 +431,7 @@ async function confirmPayment() {
           <div className="text-slate-800">
             {/* Modal Header */}
             <div className="flex justify-between items-center mb-5">
-              <h2 className="text-xl font-bold text-slate-900">
+              <h2 className="text-xl font-bold text-sky-800">
                 Order Details
               </h2>
 
@@ -494,9 +479,8 @@ async function confirmPayment() {
                   "Not specified"}
               </p>
 
-
               {/* Payment Information */}
-              <div className="border border-gray-200 rounded-lg p-4 space-y-3">
+              <div className="border border-sky-200 rounded-lg p-4 space-y-3 bg-sky-50">
 
                 <div className="flex items-center justify-between">
 
@@ -557,7 +541,6 @@ async function confirmPayment() {
 
               </div>
 
-
               {/* Status Update */}
               <div className="flex flex-wrap items-center gap-2">
                 <strong>Status:</strong>
@@ -573,7 +556,7 @@ async function confirmPayment() {
                     activeOrder.status === "Cancelled"
                   }
                   aria-busy={isUpdatingStatus}
-                  className="border border-gray-300 rounded-lg px-3 py-2 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="border border-slate-300 rounded-lg px-3 py-2 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {orderStatuses.map((status) => (
                     <option key={status} value={status}>
@@ -584,7 +567,7 @@ async function confirmPayment() {
 
                 {isUpdatingStatus && (
                   <span
-                    className="text-sm text-blue-600"
+                    className="text-sm text-sky-600"
                     role="status"
                   >
                     Updating...
@@ -627,12 +610,12 @@ async function confirmPayment() {
 
             {/* Ordered Products */}
             <div className="mt-6">
-              <h3 className="font-bold text-slate-900 mb-3">
+              <h3 className="font-bold text-sky-800 mb-3">
                 Products
               </h3>
 
               {activeOrder.products?.length > 0 ? (
-                <div className="border border-gray-200 rounded-lg overflow-hidden">
+                <div className="border border-slate-200 rounded-lg overflow-hidden">
                   {activeOrder.products.map(
                     (product, index) => {
                       const unitPrice = Number(
@@ -648,7 +631,7 @@ async function confirmPayment() {
                       return (
                         <div
                           key={product._id || index}
-                          className="p-3 border-b border-gray-200 last:border-b-0"
+                          className="p-3 border-b border-slate-200 last:border-b-0"
                         >
                           <p className="font-semibold text-slate-900 mb-2">
                             {product.productInfo?.name ||
@@ -691,7 +674,7 @@ async function confirmPayment() {
                 type="button"
                 onClick={closeOrder}
                 disabled={isUpdatingStatus}
-                className="px-5 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-5 py-2 bg-accent text-white rounded-lg hover:bg-sky-500 transition disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Close
               </button>

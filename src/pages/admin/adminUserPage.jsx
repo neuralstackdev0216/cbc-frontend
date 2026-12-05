@@ -21,7 +21,7 @@ function UserAvatar({ user }) {
 
   if (!hasImage) {
     return (
-      <div className="w-10 h-10 rounded-full bg-slate-600 text-white flex items-center justify-center text-sm font-semibold shrink-0">
+      <div className="w-10 h-10 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center text-sm font-semibold shrink-0">
         {initials}
       </div>
     );
@@ -186,22 +186,22 @@ export default function AdminUserPage() {
   // Loading screen
   if (isLoading) {
     return (
-      <div className="w-full h-full flex items-center justify-center bg-primary">
+      <div className="w-full h-full flex items-center justify-center bg-slate-100">
         <Loading />
       </div>
     );
   }
 
   return (
-    <div className="w-full h-full min-h-screen overflow-y-auto bg-primary p-4 md:p-6">
+    <div className="w-full h-full min-h-screen overflow-y-auto bg-slate-100 p-4 md:p-6">
       <div className="w-full mx-auto">
         {/* Page Header */}
         <div className="mb-7">
-          <h1 className="text-3xl font-bold text-white">
+          <h1 className="text-3xl font-bold text-slate-900">
             Users
           </h1>
 
-          <p className="text-slate-400 mt-2">
+          <p className="text-slate-600 mt-2">
             Manage customer and admin accounts
           </p>
         </div>
@@ -247,7 +247,7 @@ export default function AdminUserPage() {
         <div className="bg-white rounded-xl shadow-lg overflow-hidden border border-slate-200">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[750px] text-sm">
-              <thead className="bg-slate-100 text-slate-700">
+              <thead className="bg-sky-100 text-sky-900">
                 <tr>
                   <th className="px-5 py-4 text-left font-semibold">
                     User
@@ -289,7 +289,7 @@ export default function AdminUserPage() {
                   filteredUsers.map((user) => (
                     <tr
                       key={user._id || user.email}
-                      className="hover:bg-slate-50 transition-colors"
+                      className="hover:bg-sky-50 transition-colors"
                     >
                       {/* User */}
                       <td className="px-5 py-4">
@@ -365,7 +365,7 @@ export default function AdminUserPage() {
         </div>
 
         {/* User Counts */}
-        <div className="mt-4 flex flex-wrap gap-4 text-sm text-slate-400">
+        <div className="mt-4 flex flex-wrap gap-4 text-sm text-slate-600">
           <p>Total users: {users.length}</p>
           <p>Showing: {filteredUsers.length}</p>
         </div>

@@ -200,23 +200,23 @@ export default function EditProductPage() {
     "block text-sm font-semibold text-slate-700 mb-2";
 
   return (
-    <div className="w-full h-full overflow-y-auto bg-primary p-4 md:p-6">
+    <div className="w-full h-full overflow-y-auto bg-slate-100 p-4 md:p-6">
       <div className="max-w-5xl mx-auto">
         {/* Page Header */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div>
-            <h1 className="text-3xl font-bold text-white">
+            <h1 className="text-3xl font-bold text-slate-900">
               Edit Product
             </h1>
 
-            <p className="text-slate-400 mt-2">
+            <p className="text-slate-600 mt-2">
               Update existing product information
             </p>
           </div>
 
           <Link
             to="/admin/products"
-            className="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white transition"
+            className="px-4 py-2 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-700 transition"
           >
             Back to Products
           </Link>
@@ -227,7 +227,7 @@ export default function EditProductPage() {
           className="bg-white rounded-2xl shadow-xl border border-slate-200 p-5 md:p-8"
         >
           {/* Basic Information */}
-          <h2 className="text-xl font-bold text-slate-900 mb-5 border-b border-slate-200 pb-3">
+          <h2 className="text-xl font-bold text-sky-800 mb-5 border-b border-sky-200 pb-3">
             Basic Information
           </h2>
 
@@ -292,7 +292,7 @@ export default function EditProductPage() {
           </div>
 
           {/* Classification */}
-          <h2 className="text-xl font-bold text-slate-900 mb-5 border-b border-slate-200 pb-3">
+          <h2 className="text-xl font-bold text-sky-800 mb-5 border-b border-sky-200 pb-3">
             Product Classification
           </h2>
 
@@ -347,7 +347,7 @@ export default function EditProductPage() {
           </div>
 
           {/* Specifications */}
-          <h2 className="text-xl font-bold text-slate-900 mb-5 border-b border-slate-200 pb-3">
+          <h2 className="text-xl font-bold text-sky-800 mb-5 border-b border-sky-200 pb-3">
             Product Specifications
           </h2>
 
@@ -372,7 +372,7 @@ export default function EditProductPage() {
           </div>
 
           {/* Product Images */}
-          <h2 className="text-xl font-bold text-slate-900 mb-5 border-b border-slate-200 pb-3">
+          <h2 className="text-xl font-bold text-sky-800 mb-5 border-b border-sky-200 pb-3">
             Product Images
           </h2>
 
@@ -415,7 +415,7 @@ export default function EditProductPage() {
           </div>
 
           {/* Pricing */}
-          <h2 className="text-xl font-bold text-slate-900 mb-5 border-b border-slate-200 pb-3">
+          <h2 className="text-xl font-bold text-sky-800 mb-5 border-b border-sky-200 pb-3">
             Pricing & Inventory
           </h2>
 

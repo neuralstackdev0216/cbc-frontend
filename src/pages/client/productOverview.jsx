@@ -1,128 +1,402 @@
+
 import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "react-hot-toast";
+import { FiShoppingCart, FiShoppingBag } from "react-icons/fi";
 import ImageSlider from "../../components/imageSlider";
 import Loading from "../../components/loading";
-import  { GetCart,addToCart } from "../../utils/cart";
+import { addToCart } from "../../utils/cart";
 import ProductReviews from "../../components/productReviews.jsx";
 
-export default function ProductOverview(){
-    const params=useParams()
-    const productId=params.id
-    const [status,setStatus]=useState("loading") //loading,success,error
-    const [product,setProduct]=useState(null)
-    const navigate = useNavigate()
+export default function ProductOverview() {
 
-    useEffect(()=>{
-        axios.get(import.meta.env.VITE_BACKEND_URL + "/api/products/"+productId).then((response)=>{
-        console.log(response.data)
-        setProduct(response.data)
-        setStatus("success")
+    const params = useParams();
+    const productId = params.id;
 
-        }).catch((e)=>{
-        console.log(e) 
-        setStatus("error")
-        toast.error("Fetching product failed")
-        })
-    },[productId]) 
-    return(
-        <>
-        {status=="success" &&
-            <div className="w-full h-full flex flex-col md:flex-row md:max-h-full md:overflow-y-auto pt-4">
-                <h1 className="w-full md:hidden block my-8 text-center text-4xl text-secondary font-semibold">{product.name}
-                            {
-                                product.altName.map((altName,index)=>{
-                                    return(
-                                        <span key={index} className="text-4xl text-gray-600">{" | "+altName}</span>
-                                    )
-                                })
-                            }
-                        </h1>
-                <div className="w-full md:w-[50%] md:h-full flex justify-center">
-                    <ImageSlider images={product.images} />
-                </div>
-                <div className="w-full md:w-[50%] md:h-full flex flex-col justify-center">
-                    <div className="w-full md:w-[500px] md:min-h-[600px] flex flex-col items-center">
-                        <h1 className="w-full hidden md:block text-center text-4xl text-secondary font-semibold">{product.name}
-                            {
-                                product.altName.map((altName,index)=>{
-                                    return(
-                                        <span key={index} className="text-4xl text-gray-600">{" | "+altName}</span>
-                                    )
-                                })
-                            }
-                        </h1>
-                        <h1 className="w-full text-center my-2 text-md text-gray-600 font-semibold">{product.productId}</h1>
-                        <p className="w-full text-center my-2 text-md text-gray-600 font-semibold">{product.description}</p>
-                        {product.brand && (
-                            <p className="w-full text-center text-sm text-gray-500">{product.brand} • {product.category}</p>
-                        )}
-                        {product.specs?.length>0 && (
-                            <table className="w-full my-3 text-sm border border-gray-200">
-                                <tbody>
-                                    {product.specs.map((s,i)=>(
-                                        <tr key={i} className="odd:bg-gray-50">
-                                            <td className="p-2 font-semibold text-secondary w-[40%]">{s.label}</td>
-                                            <td className="p-2 text-gray-700">{s.value}</td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        )}
-                        {
-                            product.labeledPrice > product.price ?
-                            <div>
-                                <span className="text-4xl mx-4 text-gray-500 line-through ">{product.labeledPrice.toFixed(2)}</span>
-                                <span className="text-4xl mx-4 font-bold text-accent">{product.price.toFixed(2)}</span>
-                            </div>
+    const [status, setStatus] = useState("loading");
+    const [product, setProduct] = useState(null);
 
-                            :
-                            <div>
-                                <span className="text-4xl mx-4 font-bold text-accent">{product.price.toFixed(2)}</span>
-                            </div>
-                        }
-                        <div className="w-full flex flex-col md:flex-row gap-2 justify-center items-center mt-4 ">
-                            <button className="w-[200px] h-[50px] mx-4 cursor-pointer bg-accent text-white rounded-2xl hover:bg-accent/80 transition-all duration-300" onClick={()=>{
-                                console.log("old cart")
-                                console.log(GetCart())
-                                addToCart(product,1)
-                                console.log("new cart")
-                                console.log(GetCart())
-                            }}>Add to Cart</button>
-                            <button className="w-[200px] h-[50px] mx-4 cursor-pointer bg-accent text-white rounded-2xl hover:bg-accent/80 transition-all duration-300" onClick={()=>{
-                                navigate("/checkout",{
-                                    state:{
-                                        cart:[{
-                                            productId:product.productId,
-                                            name:product.name,
-                                            image:product.images[0],
-                                            price:product.price,
-                                            labeledPrice:product.labeledPrice,
-                                            qty:1
-                                        }]
-                                    }
-                                })
-                            }}>Buy Now</button>
-                        </div>
-                    </div>
-                </div>
+    const navigate = useNavigate();
+
+    useEffect(() => {
+
+        const controller = new AbortController();
+
+        setStatus("loading");
+
+        axios.get(
+            import.meta.env.VITE_BACKEND_URL +
+            "/api/products/" + productId,
+            {
+                signal: controller.signal
+            }
+        ).then((response) => {
+
+            setProduct(response.data);
+            setStatus("success");
+
+        }).catch((error) => {
+
+            if (error.code === "ERR_CANCELED") {
+                return;
+            }
+
+            console.error(error);
+            setStatus("error");
+            toast.error("Fetching product failed");
+
+        });
+
+        return () => controller.abort();
+
+    }, [productId]);
+
+
+    function formatPrice(price) {
+
+        return Number(price).toLocaleString("en-LK", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+    }
+
+
+    function handleBuyNow() {
+
+        navigate("/checkout", {
+            state: {
+                cart: [
+                    {
+                        productId: product.productId,
+                        name: product.name,
+                        image: product.images[0],
+                        price: product.price,
+                        labeledPrice: product.labeledPrice,
+                        qty: 1
+                    }
+                ]
+            }
+        });
+
+    }
+
+
+    if (status === "loading") {
+        return <Loading />;
+    }
+
+
+    if (status === "error") {
+
+        return (
+
+            <div className="min-h-screen bg-primary text-secondary flex flex-col items-center justify-center gap-4 px-4">
+
+                <h1 className="text-2xl font-bold">
+                    Unable to load product
+                </h1>
+
+                <p className="text-slate-400">
+                    Something went wrong. Please try again.
+                </p>
+
+                <button
+                    onClick={() => navigate("/products")}
+                    className="bg-accent text-primary px-6 py-3 rounded-lg font-semibold"
+                >
+                    Browse Products
+                </button>
+
             </div>
-        }
-        {
-            status === "success" && (
+
+        );
+
+    }
+
+
+    const hasDiscount =
+        product.labeledPrice > product.price;
+
+    const discountPercentage = hasDiscount
+        ? Math.round(
+            ((product.labeledPrice - product.price) /
+                product.labeledPrice) * 100
+        )
+        : 0;
+
+
+    return (
+
+        <div className="w-full min-h-screen bg-primary text-secondary px-4 md:px-8 py-8">
+
+            <div className="max-w-7xl mx-auto">
+
+                {/* Breadcrumb */}
+
+                <div className="flex flex-wrap items-center gap-2 text-sm text-slate-400 mb-8">
+
+                    <button
+                        onClick={() => navigate("/")}
+                        className="hover:text-accent transition-colors"
+                    >
+                        Home
+                    </button>
+
+                    <span>/</span>
+
+                    <button
+                        onClick={() => navigate("/products")}
+                        className="hover:text-accent transition-colors"
+                    >
+                        Products
+                    </button>
+
+                    <span>/</span>
+
+                    <span className="text-accent">
+                        {product.name}
+                    </span>
+
+                </div>
+
+
+                {/* Main Product Section */}
+
+                <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start mb-10">
+
+
+                    {/* Product Images */}
+
+                    <div className="w-full min-w-0 flex justify-center">
+
+                        <ImageSlider images={product.images} />
+
+                    </div>
+
+
+                    {/* Product Information */}
+
+                    <div className="w-full min-w-0 bg-[#1b2638] border border-slate-700 rounded-2xl p-6 md:p-8">
+
+
+                        {/* Brand and Category */}
+
+                        <div className="flex flex-wrap items-center gap-2 mb-4">
+
+                            {product.brand && (
+
+                                <span className="bg-sky-500/10 text-sky-400 px-3 py-1 rounded-full text-sm font-semibold">
+
+                                    {product.brand}
+
+                                </span>
+
+                            )}
+
+                            {product.category && (
+
+                                <span className="bg-slate-700 text-slate-300 px-3 py-1 rounded-full text-sm">
+
+                                    {product.category}
+
+                                </span>
+
+                            )}
+
+                        </div>
+
+
+                        {/* Product Name */}
+
+                        <h1 className="text-3xl md:text-4xl font-bold text-slate-100 leading-tight mb-3">
+
+                            {product.name}
+
+                        </h1>
+
+
+                        {/* Product ID */}
+
+                        <p className="text-sm text-slate-400 mb-6">
+
+                            Product ID: {product.productId}
+
+                        </p>
+
+
+                        {/* Product Price */}
+
+                        <div className="flex flex-wrap items-center gap-3 mb-4">
+
+                            <span className="text-3xl md:text-4xl font-bold text-accent">
+
+                                Rs. {formatPrice(product.price)}
+
+                            </span>
+
+                            {hasDiscount && (
+
+                                <>
+
+                                    <span className="text-lg text-slate-400 line-through">
+
+                                        Rs. {formatPrice(product.labeledPrice)}
+
+                                    </span>
+
+                                    <span className="bg-green-500/10 text-green-400 text-sm font-semibold px-3 py-1 rounded-full">
+
+                                        {discountPercentage}% OFF
+
+                                    </span>
+
+                                </>
+
+                            )}
+
+                        </div>
+
+
+                        {/* Discount Amount */}
+
+                        {hasDiscount && (
+
+                            <p className="text-green-400 text-sm mb-5">
+
+                                You save Rs. {formatPrice(
+                                    product.labeledPrice - product.price
+                                )}
+
+                            </p>
+
+                        )}
+
+
+                        {/* Purchase Buttons */}
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
+
+                            <button
+                                onClick={() => addToCart(product, 1)}
+                                className="flex items-center justify-center gap-2 bg-accent text-primary font-semibold py-4 px-5 rounded-xl hover:bg-sky-300 transition-colors cursor-pointer"
+                            >
+
+                                <FiShoppingCart className="text-xl" />
+
+                                Add to Cart
+
+                            </button>
+
+                            <button
+                                onClick={handleBuyNow}
+                                className="flex items-center justify-center gap-2 border border-accent text-accent font-semibold py-4 px-5 rounded-xl hover:bg-accent hover:text-primary transition-colors cursor-pointer"
+                            >
+
+                                <FiShoppingBag className="text-xl" />
+
+                                Buy Now
+
+                            </button>
+
+                        </div>
+
+
+                        {/* Product Description */}
+
+                        <div className="border-t border-slate-700 pt-6 mt-6">
+
+                            <h2 className="text-xl font-bold text-slate-100 mb-4">
+
+                                Product Overview
+
+                            </h2>
+
+                            <p className="text-slate-300 text-sm md:text-base leading-relaxed whitespace-pre-line break-words">
+
+                                {product.description}
+
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+
+                {/* Technical Specifications */}
+
+                {product.specs?.length > 0 && (
+
+                    <section className="bg-[#1b2638] border border-slate-700 rounded-2xl p-5 md:p-8 mb-10">
+
+                        <h2 className="text-2xl font-bold text-slate-100 mb-2">
+
+                            Technical Specifications
+
+                        </h2>
+
+                        <p className="text-slate-400 text-sm mb-6">
+
+                            Detailed specifications of {product.name}
+
+                        </p>
+
+                        <div className="overflow-hidden rounded-xl border border-slate-700">
+
+                            <table className="w-full text-sm md:text-base table-fixed">
+
+                                <tbody>
+
+                                    {product.specs.map((spec, index) => (
+
+                                        <tr
+                                            key={index}
+                                            className="border-b border-slate-700 last:border-b-0 odd:bg-[#0d1428] even:bg-[#1b2638]"
+                                        >
+
+                                            <td className="w-[35%] p-4 md:px-6 font-semibold text-slate-300 align-top break-words">
+
+                                                {spec.label}
+
+                                            </td>
+
+                                            <td className="p-4 md:px-6 text-slate-100 break-words">
+
+                                                {spec.value}
+
+                                            </td>
+
+                                        </tr>
+
+                                    ))}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </section>
+
+                )}
+
+
+                {/* Customer Reviews */}
+
                 <ProductReviews
                     key={product.productId}
                     productId={product.productId}
                 />
-            )
-        }
-        {
-            status=="loading" &&<Loading />
-        }
-        {
-            status=="error" &&<h1>Something went wrong</h1>
-        }
-        </>
-    )
+
+
+            </div>
+
+        </div>
+
+    );
+
 }

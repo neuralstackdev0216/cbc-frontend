@@ -131,15 +131,15 @@ export default function AdminProductsPage() {
   }
 
   return (
-    <div className="w-full h-full max-h-full overflow-y-auto bg-primary p-6 relative">
+    <div className="w-full h-full max-h-full overflow-y-auto bg-slate-100 p-6 relative">
       {/* Page Header */}
       <div className="flex justify-between items-center mb-6 gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white">
+          <h1 className="text-3xl font-bold text-slate-900">
             Products
           </h1>
 
-          <p className="text-slate-400 mt-1">
+          <p className="text-slate-600 mt-1">
             Manage your products and inventory
           </p>
         </div>
@@ -156,7 +156,7 @@ export default function AdminProductsPage() {
       {/* Product Count */}
       {!isLoading && (
         <div className="mb-4">
-          <span className="text-sm text-slate-400">
+          <span className="text-sm text-slate-600">
             Total Products:{" "}
             <span className="font-bold text-accent">
               {pagination.totalProducts}
@@ -168,9 +168,9 @@ export default function AdminProductsPage() {
       {/* Loading */}
       {isLoading ? (
         <div className="w-full h-[500px] flex flex-col justify-center items-center">
-          <div className="w-[65px] h-[65px] border-[5px] border-slate-600 border-t-accent rounded-full animate-spin"></div>
+          <div className="w-[65px] h-[65px] border-[5px] border-slate-200 border-t-accent rounded-full animate-spin"></div>
 
-          <p className="mt-4 text-white font-semibold">
+          <p className="mt-4 text-slate-900 font-semibold">
             Loading products...
           </p>
         </div>
@@ -198,7 +198,7 @@ export default function AdminProductsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-center border-collapse">
               <thead>
-                <tr className="bg-slate-800 text-white">
+                <tr className="bg-sky-100 text-sky-900">
                   <th className="px-5 py-4 text-sm font-bold">
                     Product ID
                   </th>
@@ -345,7 +345,7 @@ export default function AdminProductsPage() {
                 type="button"
                 onClick={() => changePage(currentPage - 1)}
                 disabled={!pagination.hasPreviousPage}
-                className="px-4 py-2 rounded-lg bg-slate-800 text-white font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-700"
+                className="px-4 py-2 rounded-lg bg-accent text-white font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-sky-500"
               >
                 Previous
               </button>
@@ -375,7 +375,7 @@ export default function AdminProductsPage() {
                 type="button"
                 onClick={() => changePage(currentPage + 1)}
                 disabled={!pagination.hasNextPage}
-                className="px-4 py-2 rounded-lg bg-slate-800 text-white font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-700"
+                className="px-4 py-2 rounded-lg bg-accent text-white font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-sky-500"
               >
                 Next
               </button>

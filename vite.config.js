@@ -9,5 +9,3 @@ export default defineConfig({
     open: true
   }
 })
-//226297600572-0749f3otaibtnkl45aga4g6fnrqebhtl.apps.googleusercontent.com
-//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
