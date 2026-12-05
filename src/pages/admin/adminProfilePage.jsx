@@ -17,15 +17,15 @@ import {
 const API_URL = import.meta.env.VITE_BACKEND_URL;
 
 const inputClass =
-    "w-full px-4 py-3 rounded-xl bg-slate-900 " +
-    "border border-slate-600 text-white " +
+    "w-full px-4 py-3 rounded-xl bg-white " +
+    "border border-slate-300 text-slate-900 " +
     "placeholder:text-slate-500 focus:outline-none " +
     "focus:ring-2 focus:ring-sky-500 transition " +
     "disabled:opacity-60 disabled:cursor-not-allowed";
 
 const buttonClass =
     "flex items-center justify-center gap-2 " +
-    "bg-sky-500 hover:bg-sky-400 text-white " +
+    "bg-accent hover:bg-sky-500 text-white " +
     "font-semibold px-6 py-3 rounded-xl transition " +
     "disabled:opacity-50 disabled:cursor-not-allowed";
 
@@ -41,13 +41,13 @@ function PasswordInput({
     return (
         <label className="block">
 
-            <span className="block text-sm font-medium text-slate-300 mb-2">
+            <span className="block text-sm font-medium text-slate-700 mb-2">
                 {label}
             </span>
 
             <div className="relative">
 
-                <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+                <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
 
                 <input
                     type={visible ? "text" : "password"}
@@ -65,7 +65,7 @@ function PasswordInput({
                     aria-label={
                         visible ? "Hide password" : "Show password"
                     }
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-900"
                 >
                     {visible ? <FiEyeOff /> : <FiEye />}
                 </button>
@@ -326,7 +326,7 @@ export default function AdminProfilePage({
 
     return (
 
-        <div className="w-full min-h-full bg-primary p-4 md:p-8 text-white">
+        <div className="w-full min-h-full bg-slate-100 p-4 md:p-8 text-slate-900">
 
             <div className="max-w-4xl mx-auto">
 
@@ -337,7 +337,7 @@ export default function AdminProfilePage({
                         My Profile
                     </h1>
 
-                    <p className="text-slate-400 mt-2">
+                    <p className="text-slate-600 mt-2">
                         Manage your personal information
                         and account security.
                     </p>
@@ -345,12 +345,12 @@ export default function AdminProfilePage({
                 </div>
 
                 {/* Profile information */}
-                <section className="bg-slate-800 border border-slate-700 rounded-2xl p-5 md:p-7 mb-6">
+                <section className="bg-white border border-slate-200 rounded-2xl p-5 md:p-7 mb-6">
 
                     {/* Profile overview */}
-                    <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 pb-6 border-b border-slate-700">
+                    <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 pb-6 border-b border-slate-200">
 
-                        <div className="w-24 h-24 rounded-full overflow-hidden bg-sky-900 flex items-center justify-center shrink-0 border-2 border-sky-500">
+                        <div className="w-24 h-24 rounded-full overflow-hidden bg-sky-100 flex items-center justify-center shrink-0 border-2 border-sky-500">
 
                             {admin?.img && !imageFailed ? (
 
@@ -364,7 +364,7 @@ export default function AdminProfilePage({
 
                             ) : (
 
-                                <span className="text-3xl font-bold text-sky-300">
+                                <span className="text-3xl font-bold text-sky-700">
                                     {initials}
                                 </span>
 
@@ -378,11 +378,11 @@ export default function AdminProfilePage({
                                 {fullName}
                             </h2>
 
-                            <p className="text-slate-400 mt-1 break-all">
+                            <p className="text-slate-600 mt-1 break-all">
                                 {admin?.email}
                             </p>
 
-                            <span className="inline-flex items-center gap-2 bg-sky-500/10 text-sky-400 px-3 py-1 rounded-full text-xs font-semibold mt-3">
+                            <span className="inline-flex items-center gap-2 bg-sky-100 text-sky-700 px-3 py-1 rounded-full text-xs font-semibold mt-3">
 
                                 <FiShield />
 
@@ -402,7 +402,7 @@ export default function AdminProfilePage({
 
                         <div className="flex items-center gap-3 mb-6">
 
-                            <FiUser className="text-xl text-sky-400" />
+                            <FiUser className="text-xl text-sky-500" />
 
                             <h2 className="text-xl font-semibold">
                                 Personal Information
@@ -414,7 +414,7 @@ export default function AdminProfilePage({
 
                             <label>
 
-                                <span className="block text-sm text-slate-300 mb-2">
+                                <span className="block text-sm text-slate-700 mb-2">
                                     First Name
                                 </span>
 
@@ -433,7 +433,7 @@ export default function AdminProfilePage({
 
                             <label>
 
-                                <span className="block text-sm text-slate-300 mb-2">
+                                <span className="block text-sm text-slate-700 mb-2">
                                     Last Name
                                 </span>
 
@@ -452,7 +452,7 @@ export default function AdminProfilePage({
 
                             <label>
 
-                                <span className="flex items-center gap-2 text-sm text-slate-300 mb-2">
+                                <span className="flex items-center gap-2 text-sm text-slate-700 mb-2">
                                     <FiMail />
                                     Email Address
                                 </span>
@@ -472,7 +472,7 @@ export default function AdminProfilePage({
 
                             <label>
 
-                                <span className="flex items-center gap-2 text-sm text-slate-300 mb-2">
+                                <span className="flex items-center gap-2 text-sm text-slate-700 mb-2">
                                     <FiShield />
                                     Account Role
                                 </span>
@@ -491,7 +491,7 @@ export default function AdminProfilePage({
                         {/* Profile picture URL */}
                         <label className="block mt-5">
 
-                            <span className="flex items-center gap-2 text-sm text-slate-300 mb-2">
+                            <span className="flex items-center gap-2 text-sm text-slate-700 mb-2">
 
                                 <FiImage />
 
@@ -524,7 +524,7 @@ export default function AdminProfilePage({
                                 type="button"
                                 onClick={handleReset}
                                 disabled={!hasChanges || isBusy}
-                                className="px-6 py-3 rounded-xl border border-slate-600 text-slate-300 hover:bg-slate-700 transition disabled:opacity-50"
+                                className="px-6 py-3 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 transition disabled:opacity-50"
                             >
                                 Cancel Changes
                             </button>
@@ -550,11 +550,11 @@ export default function AdminProfilePage({
                 </section>
 
                 {/* Account security */}
-                <section className="bg-slate-800 border border-slate-700 rounded-2xl p-5 md:p-7">
+                <section className="bg-white border border-slate-200 rounded-2xl p-5 md:p-7">
 
                     <div className="flex items-center gap-3 mb-2">
 
-                        <FiShield className="text-2xl text-sky-400" />
+                        <FiShield className="text-2xl text-sky-500" />
 
                         <h2 className="text-xl font-semibold">
                             Account Security
@@ -562,7 +562,7 @@ export default function AdminProfilePage({
 
                     </div>
 
-                    <p className="text-sm text-slate-400 mb-6">
+                    <p className="text-sm text-slate-600 mb-6">
                         Update your password to protect your account.
                     </p>
 
@@ -604,19 +604,19 @@ export default function AdminProfilePage({
                         {confirmPassword &&
                             newPassword !== confirmPassword && (
 
-                            <p className="text-sm text-red-400">
+                            <p className="text-sm text-red-600">
                                 Passwords do not match.
                             </p>
 
                         )}
 
-                        <div className="bg-slate-900/60 border border-slate-700 rounded-xl p-4">
+                        <div className="bg-sky-50 border border-sky-200 rounded-xl p-4">
 
-                            <p className="text-sm font-semibold text-slate-300 mb-2">
+                            <p className="text-sm font-semibold text-sky-900 mb-2">
                                 Password requirements
                             </p>
 
-                            <p className="text-xs text-slate-400 leading-6">
+                            <p className="text-xs text-slate-600 leading-6">
                                 • At least 8 characters<br />
                                 • Maximum 72 UTF-8 bytes<br />
                                 • Different from your current password<br />

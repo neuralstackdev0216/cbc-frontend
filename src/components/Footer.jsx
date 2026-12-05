@@ -96,7 +96,7 @@ export default function Footer() {
                     <p className="text-slate-400 text-sm leading-7">
                         Your destination for smartphones,
                         tablets, smartwatches and premium
-                        tech accessories.
+                        wireless earbuds.
                     </p>
 
                     <p className="text-sky-400 text-sm font-medium mt-5">

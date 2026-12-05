@@ -170,7 +170,7 @@ export default function AdminReviewsPage({ onSessionExpired }) {
 
     return (
 
-        <div className="w-full min-h-full bg-primary p-4 md:p-8 text-white">
+        <div className="w-full min-h-full bg-slate-100 p-4 md:p-8 text-slate-900">
 
             {/* Page header */}
             <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
@@ -181,7 +181,7 @@ export default function AdminReviewsPage({ onSessionExpired }) {
                         Customer Reviews
                     </h1>
 
-                    <p className="text-slate-400 mt-2">
+                    <p className="text-slate-600 mt-2">
                         Manage product ratings and customer feedback.
                     </p>
 
@@ -190,7 +190,7 @@ export default function AdminReviewsPage({ onSessionExpired }) {
                 <button
                     onClick={loadReviews}
                     disabled={loading || deletingId !== null}
-                    className="flex items-center gap-2 bg-sky-500 hover:bg-sky-400 px-5 py-3 rounded-xl font-semibold disabled:opacity-50"
+                    className="flex items-center gap-2 bg-accent hover:bg-sky-500 text-white px-5 py-3 rounded-xl font-semibold disabled:opacity-50"
                 >
                     <FiRefreshCw />
                     Refresh
@@ -201,11 +201,11 @@ export default function AdminReviewsPage({ onSessionExpired }) {
             {/* Review statistics */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
 
-                <div className="bg-slate-800 border border-slate-700 rounded-2xl p-5">
+                <div className="bg-white border border-slate-200 rounded-2xl p-5">
 
-                    <FiMessageSquare className="text-2xl text-sky-400 mb-3" />
+                    <FiMessageSquare className="text-2xl text-sky-500 mb-3" />
 
-                    <p className="text-slate-400">
+                    <p className="text-slate-600">
                         Total Reviews
                     </p>
 
@@ -215,29 +215,29 @@ export default function AdminReviewsPage({ onSessionExpired }) {
 
                 </div>
 
-                <div className="bg-slate-800 border border-slate-700 rounded-2xl p-5">
+                <div className="bg-white border border-slate-200 rounded-2xl p-5">
 
-                    <FiStar className="text-2xl text-yellow-400 mb-3" />
+                    <FiStar className="text-2xl text-yellow-500 mb-3" />
 
-                    <p className="text-slate-400">
+                    <p className="text-slate-600">
                         Average Rating
                     </p>
 
-                    <h2 className="text-3xl font-bold text-yellow-400 mt-2">
+                    <h2 className="text-3xl font-bold text-yellow-600 mt-2">
                         {averageRating} ★
                     </h2>
 
                 </div>
 
-                <div className="bg-slate-800 border border-slate-700 rounded-2xl p-5">
+                <div className="bg-white border border-slate-200 rounded-2xl p-5">
 
-                    <FiAlertCircle className="text-2xl text-red-400 mb-3" />
+                    <FiAlertCircle className="text-2xl text-red-600 mb-3" />
 
-                    <p className="text-slate-400">
+                    <p className="text-slate-600">
                         Low Ratings (1–2 Stars)
                     </p>
 
-                    <h2 className="text-3xl font-bold text-red-400 mt-2">
+                    <h2 className="text-3xl font-bold text-red-600 mt-2">
                         {lowRatings}
                     </h2>
 
@@ -250,14 +250,14 @@ export default function AdminReviewsPage({ onSessionExpired }) {
 
                 <div className="relative flex-1">
 
-                    <FiSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <FiSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
 
                     <input
                         type="text"
                         value={search}
                         onChange={e => setSearch(e.target.value)}
                         placeholder="Search customer, product or feedback..."
-                        className="w-full bg-slate-800 border border-slate-700 rounded-xl py-3 pl-11 pr-4 outline-none focus:border-sky-500"
+                        className="w-full bg-white border border-slate-300 rounded-xl py-3 pl-11 pr-4 outline-none focus:border-sky-500"
                     />
 
                 </div>
@@ -265,7 +265,7 @@ export default function AdminReviewsPage({ onSessionExpired }) {
                 <select
                     value={ratingFilter}
                     onChange={e => setRatingFilter(e.target.value)}
-                    className="bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 outline-none"
+                    className="bg-white border border-slate-300 rounded-xl px-4 py-3 outline-none"
                 >
                     <option value="all">All Ratings</option>
                     <option value="5">5 Stars</option>
@@ -278,23 +278,23 @@ export default function AdminReviewsPage({ onSessionExpired }) {
             </div>
 
             {/* Review table */}
-            <div className="bg-slate-800 border border-slate-700 rounded-2xl overflow-hidden">
+            <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
 
                 {loading ? (
 
-                    <p className="p-10 text-center text-slate-400">
+                    <p className="p-10 text-center text-slate-600">
                         Loading reviews...
                     </p>
 
                 ) : loadError ? (
 
-                    <p className="p-10 text-center text-red-400">
+                    <p className="p-10 text-center text-red-600">
                         Unable to load reviews. Please try again.
                     </p>
 
                 ) : filteredReviews.length === 0 ? (
 
-                    <p className="p-10 text-center text-slate-400">
+                    <p className="p-10 text-center text-slate-600">
                         No reviews found.
                     </p>
 
@@ -304,7 +304,7 @@ export default function AdminReviewsPage({ onSessionExpired }) {
 
                         <table className="w-full text-left text-sm">
 
-                            <thead className="bg-slate-900 text-slate-300">
+                            <thead className="bg-sky-100 text-sky-900">
 
                                 <tr>
                                     <th className="p-4">Customer</th>
@@ -323,7 +323,7 @@ export default function AdminReviewsPage({ onSessionExpired }) {
 
                                     <tr
                                         key={review._id}
-                                        className="border-t border-slate-700 hover:bg-slate-700/40"
+                                        className="border-t border-slate-200 hover:bg-sky-50"
                                     >
 
                                         <td className="p-4">
@@ -332,7 +332,7 @@ export default function AdminReviewsPage({ onSessionExpired }) {
                                                 {review.customerName}
                                             </p>
 
-                                            <p className="text-xs text-slate-400 mt-1 break-all">
+                                            <p className="text-xs text-slate-500 mt-1 break-all">
                                                 {review.email}
                                             </p>
 
@@ -344,22 +344,22 @@ export default function AdminReviewsPage({ onSessionExpired }) {
 
                                         <td className="p-4 whitespace-nowrap">
 
-                                            <span className="text-yellow-400 text-lg">
+                                            <span className="text-yellow-600 text-lg">
                                                 {"★".repeat(review.rating)}
                                                 {"☆".repeat(5 - review.rating)}
                                             </span>
 
-                                            <p className="text-xs text-slate-400">
+                                            <p className="text-xs text-slate-500">
                                                 {review.rating}/5
                                             </p>
 
                                         </td>
 
-                                        <td className="p-4 min-w-[220px] max-w-[350px] whitespace-pre-wrap break-words text-slate-300">
+                                        <td className="p-4 min-w-[220px] max-w-[350px] whitespace-pre-wrap break-words text-slate-700">
                                             {review.comment}
                                         </td>
 
-                                        <td className="p-4 whitespace-nowrap text-slate-400">
+                                        <td className="p-4 whitespace-nowrap text-slate-600">
                                             {new Date(review.createdAt).toLocaleDateString()}
                                         </td>
 
@@ -371,7 +371,7 @@ export default function AdminReviewsPage({ onSessionExpired }) {
                                                 aria-label="Delete review"
                                                 disabled={deletingId !== null}
                                                 onClick={() => deleteReview(review._id)}
-                                                className="p-3 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 disabled:opacity-50"
+                                                className="p-3 rounded-lg bg-red-100 text-red-600 hover:bg-red-200 disabled:opacity-50"
                                             >
 
                                                 <FiTrash2 />
@@ -396,7 +396,7 @@ export default function AdminReviewsPage({ onSessionExpired }) {
 
             {!loading && !loadError && (
 
-                <p className="text-sm text-slate-400 mt-4">
+                <p className="text-sm text-slate-600 mt-4">
                     Showing {filteredReviews.length} of {totalReviews} reviews
                 </p>
 

@@ -1,4 +1,3 @@
-
 import {
     NavLink,
     Navigate,
@@ -116,7 +115,6 @@ export default function AdminPage() {
                     toast.error(
                         "Unable to verify your session"
                     );
-
                 }
             }
         }
@@ -139,7 +137,6 @@ export default function AdminPage() {
         toast.success("Logged out successfully");
 
         navigate("/login", { replace: true });
-
     }
 
     // Handle expired session or successful password change
@@ -161,7 +158,6 @@ export default function AdminPage() {
         }
 
         navigate("/login", { replace: true });
-
     }
 
     // Synchronize profile information
@@ -169,7 +165,6 @@ export default function AdminPage() {
 
         setAdmin(updatedUser);
         setImageFailed(false);
-
     }
 
     // Sidebar navigation
@@ -205,18 +200,17 @@ export default function AdminPage() {
     if (status === "loading") {
 
         return (
-            <div className="w-full h-screen flex items-center justify-center bg-primary">
+            <div className="w-full h-screen flex items-center justify-center bg-slate-100">
                 <Loading />
             </div>
         );
-
     }
 
     // Server or network error
     if (status === "error") {
 
         return (
-            <div className="w-full min-h-screen flex flex-col items-center justify-center bg-primary text-white gap-4">
+            <div className="w-full min-h-screen flex flex-col items-center justify-center bg-slate-100 text-slate-900 gap-4">
 
                 <h1 className="text-xl font-semibold">
                     Unable to verify your session
@@ -233,14 +227,13 @@ export default function AdminPage() {
                 <button
                     type="button"
                     onClick={handleLogout}
-                    className="text-slate-400 hover:text-white"
+                    className="text-slate-600 hover:text-slate-900"
                 >
                     Back to Login
                 </button>
 
             </div>
         );
-
     }
 
     if (status !== "authorized") {
@@ -253,7 +246,7 @@ export default function AdminPage() {
 
     return (
 
-        <div className="w-full h-screen flex bg-accent overflow-hidden">
+        <div className="w-full h-screen flex bg-slate-100 overflow-hidden">
 
             {/* Sidebar */}
             <aside className="h-full w-[72px] md:w-[280px] shrink-0 flex flex-col bg-white border-r border-slate-200">
@@ -386,7 +379,7 @@ export default function AdminPage() {
             </aside>
 
             {/* Admin content */}
-            <main className="flex-1 min-w-0 h-full overflow-y-auto border-accent border-4 rounded-2xl bg-white">
+            <main className="flex-1 min-w-0 h-full overflow-y-auto bg-slate-100">
 
                 <Routes>
 
@@ -411,6 +404,7 @@ export default function AdminPage() {
                         path="users"
                         element={<AdminUserPage />}
                     />
+
                     <Route
                         path="reviews"
                         element={
@@ -458,5 +452,4 @@ export default function AdminPage() {
         </div>
 
     );
-
 }
